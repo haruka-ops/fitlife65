@@ -48,7 +48,7 @@ function saveProfile(){const h=Number(document.getElementById('profileH').value)
 function addIngredient(){
  const n=document.getElementById('ingName').value.trim(),g=Number(document.getElementById('ingGram').value),oil=Number(document.getElementById('oil').value)||0,cook=Number(document.getElementById('cook').value),sauce=Number(document.getElementById('sauce').value);
  if(!n||g<=0){alert('请填写食材名称和大于0的重量');return}
- const keyName=Object.keys(macroDB).find(k=>n.includes(k));let m=keyName?macroDB[keyName]:null;
+ const keyName=Object.keys(macroDB).sort((a,b)=>b.length-a.length).find(k=>n.includes(k));let m=keyName?macroDB[keyName]:null;
  if(!m){const kcal=document.getElementById('customKcal').value,protein=document.getElementById('customProtein').value,carbs=document.getElementById('customCarbs').value,fat=document.getElementById('customFat').value;if(kcal===''||protein===''||carbs===''||fat===''){document.getElementById('customFoodDetails').open=true;alert('食材库暂未收录「'+n+'」。请展开自定义营养数据，填写每100g的热量、蛋白质、碳水和脂肪，再添加。');saveFoodDraft();return}m=[Number(kcal),Number(protein),Number(carbs),Number(fat)];if(m.some(x=>!Number.isFinite(x)||x<0)){alert('自定义营养数据必须是有效的非负数字');return}}
  const portion=g/100,factor=cook*sauce,item={name:n,grams:g,kcal:Math.round(m[0]*portion*factor+oil*9),protein:+(m[1]*portion).toFixed(1),carbs:+(m[2]*portion).toFixed(1),fat:+(m[3]*portion+oil).toFixed(1)};
  mealDraft.push(item);saveFoodDraft();renderDraft();document.getElementById('ingName').value='';document.getElementById('ingGram').value='';document.getElementById('oil').value='0';['customKcal','customProtein','customCarbs','customFat'].forEach(id=>document.getElementById(id).value='');saveFoodDraft();
